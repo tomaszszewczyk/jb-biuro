@@ -1,67 +1,100 @@
 ---
-import About from "../components/About.astro";
-import Header from "../components/Header.astro";
-import Nav from "../components/Nav.astro";
-import Offer from "../components/Offer.astro";
-import Location from "../components/Location.astro";
-import "../styles/global.css";
-import Pricing from "../components/Pricing.astro";
-import ContactForm from "../components/ContactForm.astro";
-import Footer from "../components/Footer.astro";
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Offer from "@components/Offer.astro";
+import About from "@components/About.astro";
+import Location from "@components/Location.astro";
+import Pricing from "@components/Pricing.astro";
+import ContactForm from "@components/ContactForm.astro";
+
+const header = {
+  title: "Biuro rachunkowe dopasowane do potrzeb",
+  title2: "Twojej firmy",
+  description:
+    "Prowadzimy pełną księgowość, KPiR i\u00A0ryczałt oraz zapewniamy obsługę kadr i\u00A0płac. Od prawie 30\u00A0lat wspieramy przedsiębiorców w\u00A0prowadzeniu księgowości i\u00A0realizacji obowiązków podatkowych.",
+  actions: [
+    { href: "#kontakt", label: "Zapytaj o ofertę" },
+    { href: "#oferta", label: "Poznaj nasze usługi" },
+  ],
+  highlights: [
+    "Prawie 30\u00A0lat doświadczenia",
+    "Obsługa firm z\u00A0całej Polski",
+    "Współpraca stacjonarna i\u00A0zdalna",
+  ],
+};
+
+const offer = {
+  title: "Oferta księgowa dla Twojej firmy",
+  description:
+    "Od bieżących rozliczeń po pełną sprawozdawczość finansową. Zapewniamy obsługę księgową dopasowaną do formy prowadzonej działalności i\u00A0zakresu obowiązków Twojej firmy.",
+  services: [
+    {
+      title: "Pełna księgowość",
+      href: "/uslugi/pelna-ksiegowosc",
+      description:
+        "Prowadzimy księgi rachunkowe i\u00A0przygotowujemy sprawozdania finansowe. Zajmujemy się zarówno organizacją księgowości, jak i\u00A0jej bieżącą obsługą.",
+      items: [
+        "Otwarcie i\u00A0prowadzenie ksiąg rachunkowych",
+        "Opracowanie polityki rachunkowości i\u00A0planu kont",
+        "Ewidencja kosztów na kontach zespołu 4 i\u00A05, w\u00A0tym dla firm produkcyjnych",
+        "Sporządzanie sprawozdań finansowych: bilansu, rachunku zysków i\u00A0strat oraz rachunku przepływów pieniężnych",
+        "Przygotowywanie zestawień rozrachunków, kapitałów i\u00A0wskaźników finansowych",
+      ],
+    },
+    {
+      title: "KPiR i ryczałt",
+      description:
+        "Obsługujemy przedsiębiorców prowadzących uproszczoną księgowość. Zajmujemy się bieżącą ewidencją przychodów i\u00A0kosztów oraz rozliczeniami podatkowymi.",
+      items: [
+        "Prowadzenie podatkowej księgi przychodów i\u00A0rozchodów (KPiR) oraz ewidencji przychodów dla ryczałtu",
+        "Ewidencjonowanie i\u00A0weryfikacja dokumentów księgowych",
+        "Obliczanie podatku dochodowego i\u00A0przygotowywanie rocznych deklaracji PIT",
+        "Prowadzenie rejestrów VAT oraz sporządzanie i\u00A0wysyłanie wymaganych plików JPK",
+        "Prowadzenie ewidencji środków trwałych oraz rozliczanie amortyzacji, jeśli dotyczy",
+      ],
+    },
+    {
+      title: "Kadry i płace",
+      description:
+        "Zajmujemy się dokumentacją pracowniczą, naliczaniem wynagrodzeń i\u00A0rozliczeniami z\u00A0ZUS. Prowadzimy kadry na bieżąco, od\u00A0zatrudnienia po\u00A0zakończenie współpracy.",
+      items: [
+        "Prowadzenie i\u00A0uzupełnianie akt osobowych pracowników",
+        "Sporządzanie list płac na podstawie danych kadrowych",
+        "Naliczanie wynagrodzeń oraz pozostałych składników płac",
+        "Obsługa rozliczeń z\u00A0ZUS i\u00A0przygotowanie dokumentacji",
+      ],
+    },
+    {
+      title: "KSeF i JPK",
+      description:
+        "Pomagamy przygotować księgowość do\u00A0KSeF oraz obowiązków JPK. Dostosowujemy obieg dokumentów i\u00A0ewidencję do\u00A0zmieniających się wymogów sprawozdawczych.",
+      items: [
+        "Obsługa faktur wystawianych i\u00A0otrzymywanych w\u00A0KSeF",
+        "Dostosowanie obiegu dokumentów księgowych do\u00A0KSeF",
+        "Przygotowanie ksiąg do\u00A0raportów JPK-PD oraz JPK-ST",
+        "Dostosowanie ewidencji do\u00A0wymaganych danych podatkowych",
+      ],
+    },
+  ],
+  grants: {
+    title: "Rozliczanie dotacji",
+    description:
+      "Wspieramy przedsiębiorców w\u00A0rozliczaniu otrzymanych dotacji i\u00A0przygotowaniu związanej z\u00A0nimi dokumentacji księgowej.",
+  },
+};
 ---
 
-<!-- personality: professional, trustworthy -->
-<html lang="pl">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="canonical" href="https://jb-biuro.pl/" />
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
-    <link rel="icon" href="/logo.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Biuro Rachunkowe Świdnica | Joanna Bączar</title>
-    <meta
-      name="description"
-      content="Biuro Rachunkowe Joanna Bączar. Pełna księgowość, KPiR, ryczałt oraz kadry i płace. Księgowość spółek. Obsługa firm z całej Polski, stacjonarnie i online"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
-      rel="stylesheet"
-    />
-    <script
-      src="https://analytics.ahrefs.com/analytics.js"
-      data-key="91g+tmywwzksgw9Bp4Vc+A"
-      async
-    ></script>
-    <script type="text/javascript">
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = "https://www.clarity.ms/tag/" + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, "clarity", "script", "zqako5wi0f");
-    </script>
-  </head>
-  <body class="mx-auto font-sans lg:zoom-125 xl:zoom-150">
-    <Nav />
-    <Header />
+<Layout
+  title="Biuro Rachunkowe Świdnica | Joanna Bączar"
+  description="Biuro Rachunkowe Joanna Bączar. Pełna księgowość, KPiR, ryczałt oraz kadry i płace. Księgowość spółek. Obsługa firm z całej Polski, stacjonarnie i online"
+>
+  <Header content={header} />
 
-    <main>
-      <Offer />
-      <About />
-      <Location />
-      <Pricing />
-      <ContactForm />
-    </main>
-
-    <Footer />
-  </body>
-</html>
+  <main>
+    <Offer content={offer} />
+    <About />
+    <Location />
+    <Pricing />
+    <ContactForm />
+  </main>
+</Layout>

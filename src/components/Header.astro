@@ -1,31 +1,27 @@
 ---
-import CheckIcon from "../components/icons/CheckIcon.astro";
+import CheckIcon from "@components/icons/CheckIcon.astro";
 import ArrowRight from "./icons/ArrowRight.astro";
 
-const content = {
-  title: "Księgowość dopasowana do potrzeb",
-  title2: "Twojej firmy",
-  description:
-    "Prowadzimy pełną księgowość, KPiR i\u00A0ryczałt oraz zapewniamy obsługę kadr i\u00A0płac. Od prawie 30\u00A0lat wspieramy przedsiębiorców w\u00A0prowadzeniu księgowości i\u00A0realizacji obowiązków podatkowych.",
-  actions: [
-    { href: "#kontakt", label: "Zapytaj o ofertę" },
-    { href: "#oferta", label: "Poznaj nasze usługi" },
-  ],
-  highlights: [
-    "Prawie 30\u00A0lat doświadczenia",
-    "Obsługa firm z\u00A0całej Polski",
-    "Współpraca stacjonarna i\u00A0zdalna",
-  ],
+type Props = {
+  content: {
+    title: string;
+    title2: string;
+    description: string;
+    actions: {
+      href: string;
+      label: string;
+    }[];
+    highlights: string[];
+  };
 };
+
+const { content } = Astro.props;
 ---
 
 <header class="shadow-sm max-w-5xl mx-auto">
   <div class="bg-graph">
-    <h1
-      class="p-4 md:px-8 text-4xl font-semibold pb-3 font-serif text-gray-800 pt-16 max-w-xl md:pt-64 md:text-5xl"
-    >
-      {content.title}
-      {" "}
+    <h1 class="p-4 md:px-8 text-4xl font-semibold pb-3 font-serif text-gray-800 pt-16 max-w-xl md:pt-64 md:text-5xl">
+      {content.title}{" "}
       <span class="text-sky-700 font-bold underline">{content.title2}</span>
     </h1>
   </div>
@@ -44,16 +40,14 @@ const content = {
     </div>
     <div class="flex-1">
       <ul class="py-6 md:py-0 pl-2 flex flex-col gap-6">
-        {
-          content.highlights.map((highlight) => (
-            <li class="flex gap-4 items-center">
-              <CheckIcon class="text-sky-800" />
-              <span class="text-gray-600 text-lg border-b border-gray-400">
-                {highlight}
-              </span>
-            </li>
-          ))
-        }
+        {content.highlights.map((highlight) => (
+          <li class="flex gap-4 items-center">
+            <CheckIcon class="text-sky-800" />
+            <span class="text-gray-600 text-lg border-b border-gray-400">
+              {highlight}
+            </span>
+          </li>
+        ))}
       </ul>
     </div>
   </div>
@@ -70,7 +64,7 @@ const content = {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: url("../assets/graph-paper.svg");
+    background-image: url("@assets/graph-paper.svg");
     background-repeat: repeat;
     mask-image: radial-gradient(circle at bottom left, transparent 30%, black);
   }

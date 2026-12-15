@@ -1,0 +1,99 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Offer from "@components/Offer.astro";
+import About from "@components/About.astro";
+import Location from "@components/Location.astro";
+import Pricing from "@components/Pricing.astro";
+import ContactForm from "@components/ContactForm.astro";
+
+const header = {
+  title: "Pełna księgowość dopasowana do potrzeb",
+  title2: "Twojej spółki",
+  description:
+    "Prowadzimy pełną księgowość dla spółek i\u00A0fundacji w\u00A0Świdnicy oraz online dla klientów z\u00A0Wrocławia i\u00A0całej Polski. Księgujemy dokumenty, rozliczamy CIT i\u00A0VAT oraz sporządzamy sprawozdania finansowe.",
+  actions: [
+    { href: "#kontakt", label: "Zapytaj o ofertę" },
+    { href: "#oferta", label: "Poznaj nasze usługi" },
+  ],
+  highlights: [
+    "Prawie 30\u00A0lat doświadczenia",
+    "Obsługa spółek i fundacji z\u00A0całej Polski",
+    "Współpraca stacjonarna i\u00A0zdalna",
+  ],
+};
+
+const offer = {
+  title: "Oferta księgowa dla Twojej spółki lub fundacji",
+  description:
+    "Prowadzimy pełną księgowość dla spółek i\u00A0fundacji. Otwieramy księgi rachunkowe, na bieżąco księgujemy dokumenty i\u00A0rozliczamy podatki, a\u00A0na koniec roku przygotowujemy sprawozdanie finansowe.",
+  services: [
+    {
+      title: "Prowadzenie ksiąg rachunkowych",
+      description:
+        "Dopasowujemy plan kont do\u00A0działalności Twojej organizacji. Dzięki temu w\u00A0księgach możesz śledzić przychody, koszty i\u00A0rozrachunki z\u00A0kontrahentami.",
+      items: [
+        "Opracowanie polityki rachunkowości i\u00A0zakładowego planu kont",
+        "Otwarcie ksiąg rachunkowych i\u00A0wprowadzenie bilansu otwarcia",
+        "Weryfikacja i\u00A0księgowanie faktur sprzedaży i\u00A0zakupu",
+        "Księgowanie wyciągów bankowych i\u00A0dokumentów kasowych",
+        "Uzgadnianie sald należności i\u00A0zobowiązań wobec kontrahentów",
+      ],
+    },
+    {
+      title: "Ewidencja kosztów i środków trwałych",
+      description:
+        "Pokazujemy, jakie koszty ponosi firma i\u00A0gdzie one powstają. W\u00A0firmach produkcyjnych wyodrębniamy w\u00A0księgach koszty produkcji, sprzedaży i\u00A0zarządu.",
+      items: [
+        "Ewidencja kosztów według rodzaju na kontach zespołu 4",
+        "Ujęcie kosztów według miejsc ich powstawania na kontach zespołu 5",
+        "Rozliczanie kosztów dotyczących kilku okresów sprawozdawczych",
+        "Prowadzenie ewidencji środków trwałych oraz wartości niematerialnych i\u00A0prawnych",
+        "Naliczanie i\u00A0księgowanie odpisów amortyzacyjnych",
+      ],
+    },
+    {
+      title: "Rozliczenia CIT, VAT i JPK",
+      description:
+        "Na podstawie zapisów w\u00A0księgach rachunkowych obliczamy podatki i\u00A0przygotowujemy deklaracje. W\u00A0bieżących rozliczeniach uwzględniamy faktury z\u00A0KSeF.",
+      items: [
+        "Obliczanie zaliczek na CIT i\u00A0przygotowanie rocznego zeznania CIT-8",
+        "Prowadzenie rejestrów sprzedaży i\u00A0zakupów VAT",
+        "Przygotowywanie i\u00A0wysyłanie plików JPK_VAT z\u00A0deklaracją",
+        "Przygotowanie danych z\u00A0ksiąg rachunkowych i\u00A0ewidencji środków trwałych do\u00A0raportowania JPK",
+      ],
+    },
+    {
+      title: "Zamknięcie roku i sprawozdania finansowe",
+      description:
+        "Na koniec roku obrotowego uzgadniamy salda kont i\u00A0ustalamy wynik finansowy. Przygotowujemy sprawozdanie finansowe oraz zestawienia dla zarządu.",
+      items: [
+        "Sporządzenie zestawienia obrotów i\u00A0sald oraz zamknięcie ksiąg rachunkowych",
+        "Przygotowanie bilansu, rachunku zysków i\u00A0strat oraz informacji dodatkowej",
+        "Sporządzenie rachunku przepływów pieniężnych, jeśli wchodzi w\u00A0zakres sprawozdania",
+        "Przygotowanie zestawień rozrachunków, kapitałów i\u00A0wskaźników finansowych",
+      ],
+    },
+  ],
+  grants: {
+    title: "Dotacje w księgach rachunkowych",
+    description:
+      "Wyodrębniamy w\u00A0księgach otrzymane dotacje i\u00A0wydatki finansowane z\u00A0tych środków. Przygotowujemy zestawienia księgowe potrzebne do\u00A0rozliczenia projektu.",
+  },
+};
+---
+
+<Layout
+  title="Pełna księgowość dla spółek i fundacji Online, we Wrocławiu, i w Świdnicy"
+  description="Pełna księgowość dla spółek oraz fundacji Online, we Wrocławiu i w Świdnicy: księgi rachunkowe, VAT i JPK, KSeF, CIT, sprawozdanie finansowe i obsługa księgowa."
+>
+  <Header content={header} />
+
+  <main>
+    <Offer content={offer} />
+    <About />
+    <Location />
+    <Pricing />
+    <ContactForm />
+  </main>
+</Layout>
