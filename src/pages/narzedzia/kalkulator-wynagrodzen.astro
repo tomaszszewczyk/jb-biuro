@@ -1,0 +1,102 @@
+---
+import ContactForm from "@components/ContactForm.astro";
+import Layout from "@layouts/Layout.astro";
+
+const content = {
+  title: "Kalkulator wynagrodzeń 2027",
+  description:
+    "Oszacuj orientacyjną kalkulację wynagrodzenia netto na umowę o pracę (UoP) z podziałem obciążeń na podatek dochodowy oraz składki: emerytalną, chorobową, rentową i zdrowotną.",
+};
+---
+
+<Layout
+  title="Biuro Rachunkowe Świdnica | Joanna Bączar"
+  description="Biuro Rachunkowe Joanna Bączar w Świdnicy. Pełna księgowość, KPiR, ryczałt oraz kadry i płace. Księgowość spółek. Obsługa firm z całej Polski, stacjonarnie i online"
+>
+  <section
+    id="cennik"
+    class="px-4 md:px-8 py-8 bg-[#FBFBFC] shadow-sm max-w-5xl mx-auto pb-12"
+  >
+    <h2 class="font-semibold text-2xl md:text-3xl font-serif text-gray-700">
+      {content.title}
+    </h2>
+    <p class="pt-2 pb-10 font-light text-gray-700 md:text-lg max-w-xl">
+      {content.description}
+    </p>
+
+    <p class="flex flex-col gap-2">
+      <div class="flex flex-col items-end w-60 mb-10">
+        <input
+          id="email"
+          name="email"
+          type="text"
+          aria-describedby="contact-requirement"
+          class="bg-white rounded-sm px-4 pt-4 pb-2 text-3xl text-gray-700 border border-gray-200 text-right w-56 inset-shadow-2xs font-serif font-medium"
+          placeholder={"10 000.00"}
+          value={"10 000.00 zł"}
+        />
+        <p class="font-light text-gray-700 md:text-lg max-w-xl pt-2 pr-4">
+          wynagrodzenie brutto
+        </p>
+      </div>
+
+      <div class="relative w-[333px] mx-auto sm:scale-125 sm:my-[15%] md:scale-150 md:my-[20%]">
+        <img src="/kalkulator-wynagrodzen-layout.svg" />
+        <div class="absolute top-[2px] right-[146px] flex flex-col gap-4.5">
+          <div class="flex flex-col items-end p-1">
+            <p class="font-serif text-2xl leading-none pt-0.5 text-gray-700">
+              469,07 zł
+            </p>
+            <p class="font-sans text-[11px] leading-none text-gray-600">
+              składka emerytalna
+            </p>
+          </div>
+          <div class="flex flex-col items-end p-1">
+            <p class="font-serif text-2xl leading-none pt-0.5 text-gray-700">
+              469,07 zł
+            </p>
+            <p class="font-sans text-[11px] leading-none text-gray-600">
+              składka chrobowa
+            </p>
+          </div>
+          <div class="flex flex-col items-end p-1">
+            <p class="font-serif text-2xl leading-none pt-0.5 text-gray-700">
+              469,07 zł
+            </p>
+            <p class="font-sans text-[11px] leading-none text-gray-600">
+              składka rentowa
+            </p>
+          </div>
+          <div class="flex flex-col items-end p-1">
+            <p class="font-serif text-2xl leading-none pt-0.5 text-gray-700">
+              469,07 zł
+            </p>
+            <p class="font-sans text-[11px] leading-none text-gray-600">
+              składka zdrowotna
+            </p>
+          </div>
+          <div class="flex flex-col items-end p-1">
+            <p class="font-serif text-2xl leading-none pt-0.5 text-gray-700">
+              469,07 zł
+            </p>
+            <p class="font-sans text-[11px] leading-none text-gray-600">
+              podatek dochodowy
+            </p>
+          </div>
+        </div>
+
+        <div class="absolute top-[322px] right-[146px] flex flex-col gap-4.5">
+          <div class="flex flex-col items-end p-1">
+            <p class="font-serif font-medium text-3xl leading-none pt-2 text-[#419117] underline">
+              4 069,07 zł
+            </p>
+            <p class="font-sans text-[13px] leading-none text-gray-600">
+              kwota netto - na rękę
+            </p>
+          </div>
+        </div>
+      </div>
+    </p>
+  </section>
+  <ContactForm />
+</Layout>
