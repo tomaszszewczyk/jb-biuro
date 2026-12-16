@@ -3,16 +3,57 @@ import ContactForm from "@components/ContactForm.astro";
 import Layout from "@layouts/Layout.astro";
 
 const content = {
+  meta: {
+    title: "Biuro Rachunkowe Świdnica | Joanna Bączar",
+    description:
+      "Biuro Rachunkowe Joanna Bączar w Świdnicy. Pełna księgowość, KPiR, ryczałt oraz kadry i płace. Księgowość spółek. Obsługa firm z całej Polski, stacjonarnie i online",
+  },
   title: "Kalkulator wynagrodzeń 2027",
   description:
     "Oszacuj orientacyjną kalkulację wynagrodzenia netto na umowę o pracę (UoP) z podziałem obciążeń na podatek dochodowy oraz składki: emerytalną, chorobową, rentową i zdrowotną.",
+  brutto: "wynagrodzenie brutto",
+  defaultAmount: "10000,00",
+  currency: "zł",
+  deductions: {
+    emerytalna: "składka emerytalna",
+    chorobowa: "składka chorobowa",
+    rentowa: "składka rentowa",
+    zdrowotna: "składka zdrowotna",
+    dochodowy: "podatek dochodowy",
+  },
+  netto: "kwota netto - na rękę",
+  placeholder: "—",
+  invalid: "Wpisz poprawną kwotę",
+  incomplete: "Wpisz pełną kwotę większą od zera.",
+  emerytalna: {
+    title: "Składka emerytalna",
+    description:
+      "Składka emerytalna to obowiązkowa część ubezpieczeń społecznych. Wynosi 19,52% podstawy wymiaru. Z Twojej pensji brutto pracodawca potrąca 9,76%, a drugie tyle dopłaca. Składki wpływają na wysokość Twojej przyszłej emerytury.",
+  },
+  rentowa: {
+    title: "Składka rentowa",
+    description:
+      "Składka rentowa finansuje m.in. renty z tytułu niezdolności do pracy oraz renty rodzinne po śmierci ubezpieczonego. Wynosi 8% podstawy wymiaru. Ty płacisz 1,5%, a pracodawca pokrywa pozostałe 6,5%.",
+  },
+  chorobowa: {
+    title: "Składka chorobowa",
+    description:
+      "Na umowie o pracę składka chorobowa jest obowiązkowa. Wynosi 2,45% podstawy wymiaru i w całości pokrywasz ją z pensji brutto. Finansuje m.in. zasiłki chorobowe, macierzyńskie i opiekuńcze.",
+  },
+  zdrowotna: {
+    title: "Składka zdrowotna",
+    description:
+      "Składka zdrowotna finansuje opiekę medyczną w ramach NFZ, m.in. wizyty u lekarza i leczenie szpitalne. Wynosi 9% pensji brutto po odjęciu Twoich składek emerytalnej, rentowej i chorobowej.",
+  },
+  dochodowy: {
+    title: "Podatek dochodowy",
+    description:
+      "Pracodawca co miesiąc potrąca z Twojej pensji zaliczkę na podatek dochodowy (PIT). Kalkulator przyjmuje stawkę 12%, koszty uzyskania przychodu 250 zł i pomniejszenie zaliczki o 300 zł miesięcznie.",
+  },
 };
 ---
 
-<Layout
-  title="Biuro Rachunkowe Świdnica | Joanna Bączar"
-  description="Biuro Rachunkowe Joanna Bączar w Świdnicy. Pełna księgowość, KPiR, ryczałt oraz kadry i płace. Księgowość spółek. Obsługa firm z całej Polski, stacjonarnie i online"
->
+<Layout title={content.meta.title} description={content.meta.description}>
   <section
     id="cennik"
     class="px-4 md:px-8 py-8 bg-[#FBFBFC] shadow-sm max-w-5xl mx-auto pb-12"
@@ -24,79 +65,127 @@ const content = {
       {content.description}
     </p>
 
-    <p class="flex flex-col gap-2">
-      <div class="flex flex-col items-end w-60 mb-10">
-        <input
-          id="email"
-          name="email"
-          type="text"
-          aria-describedby="contact-requirement"
-          class="bg-white rounded-sm px-4 pt-4 pb-2 text-3xl text-gray-700 border border-gray-200 text-right w-56 inset-shadow-2xs font-serif font-medium"
-          placeholder={"10 000.00"}
-          value={"10 000.00 zł"}
-        />
-        <p class="font-light text-gray-700 md:text-lg max-w-xl pt-2 pr-4">
-          wynagrodzenie brutto
-        </p>
+    <div class="flex flex-col gap-2 mb-6">
+      <div class="flex flex-col items-end w-60 mb-4 mx-auto">
+        <div class="relative">
+          <input
+            id="brutto"
+            type="text"
+            inputmode="decimal"
+            required
+            data-invalid={content.invalid}
+            data-incomplete={content.incomplete}
+            data-placeholder={content.placeholder}
+            aria-describedby="brutto-error"
+            class="bg-white rounded-sm pl-2 pr-12 pt-4 pb-2 text-3xl text-gray-700 border border-gray-200 text-right w-60 inset-shadow-2xs font-serif font-medium"
+            value={content.defaultAmount}
+          />
+          <span class="absolute right-3 top-4 font-serif text-3xl text-gray-700">
+            {content.currency}
+          </span>
+        </div>
+        <label
+          for="brutto"
+          class="font-light text-gray-700 md:text-lg pt-2 pr-4"
+        >
+          {content.brutto}
+        </label>
+        <p id="brutto-error" role="status" class="text-sm text-red-700"></p>
       </div>
 
-      <div class="relative w-[333px] mx-auto sm:scale-125 sm:my-[15%] md:scale-150 md:my-[20%]">
-        <img src="/kalkulator-wynagrodzen-layout.svg" />
+      <div class="relative w-[333px] mx-auto sm:scale-125 sm:my-[10%] md:scale-150 md:my-[15%]">
+        <img alt="" src="/kalkulator-wynagrodzen-layout.svg" />
         <div class="absolute top-[2px] right-[146px] flex flex-col gap-4.5">
-          <div class="flex flex-col items-end p-1">
-            <p class="font-serif text-2xl leading-none pt-0.5 text-gray-700">
-              469,07 zł
-            </p>
-            <p class="font-sans text-[11px] leading-none text-gray-600">
-              składka emerytalna
-            </p>
-          </div>
-          <div class="flex flex-col items-end p-1">
-            <p class="font-serif text-2xl leading-none pt-0.5 text-gray-700">
-              469,07 zł
-            </p>
-            <p class="font-sans text-[11px] leading-none text-gray-600">
-              składka chrobowa
-            </p>
-          </div>
-          <div class="flex flex-col items-end p-1">
-            <p class="font-serif text-2xl leading-none pt-0.5 text-gray-700">
-              469,07 zł
-            </p>
-            <p class="font-sans text-[11px] leading-none text-gray-600">
-              składka rentowa
-            </p>
-          </div>
-          <div class="flex flex-col items-end p-1">
-            <p class="font-serif text-2xl leading-none pt-0.5 text-gray-700">
-              469,07 zł
-            </p>
-            <p class="font-sans text-[11px] leading-none text-gray-600">
-              składka zdrowotna
-            </p>
-          </div>
-          <div class="flex flex-col items-end p-1">
-            <p class="font-serif text-2xl leading-none pt-0.5 text-gray-700">
-              469,07 zł
-            </p>
-            <p class="font-sans text-[11px] leading-none text-gray-600">
-              podatek dochodowy
-            </p>
-          </div>
+          {Object.entries(content.deductions).map(([id, label]) => (
+            <div class="flex flex-col items-end p-1">
+              <p
+                id={id}
+                class="font-serif text-2xl leading-none pt-0.5 text-gray-700"
+              >
+                {content.placeholder}
+              </p>
+              <p class="font-sans text-[11px] leading-none text-gray-600">
+                {label}
+              </p>
+            </div>
+          ))}
         </div>
 
         <div class="absolute top-[322px] right-[146px] flex flex-col gap-4.5">
           <div class="flex flex-col items-end p-1">
-            <p class="font-serif font-medium text-3xl leading-none pt-2 text-[#419117] underline">
-              4 069,07 zł
+            <p
+              id="netto"
+              class="font-serif font-medium text-3xl leading-none pt-2 text-[#419117] underline"
+            >
+              {content.placeholder}
             </p>
             <p class="font-sans text-[13px] leading-none text-gray-600">
-              kwota netto - na rękę
+              {content.netto}
             </p>
           </div>
         </div>
       </div>
-    </p>
+    </div>
+
+    {[
+      content.emerytalna,
+      content.rentowa,
+      content.chorobowa,
+      content.zdrowotna,
+      content.dochodowy,
+    ].map(({ title, description }) => (
+      <section>
+        <h3 class="font-semibold text-xl md:text-3xl font-serif text-gray-700">
+          {title}
+        </h3>
+        <p class="pt-2 pb-8 font-light text-gray-700 md:text-lg max-w-xl">
+          {description}
+        </p>
+      </section>
+    ))}
   </section>
   <ContactForm />
 </Layout>
+
+<script>
+  import { calcPayroll } from "../../logic/payroll";
+
+  const input = document.querySelector<HTMLInputElement>("#brutto")!;
+  const error = document.getElementById("brutto-error")!;
+  const currency = new Intl.NumberFormat("pl-PL", {
+    style: "currency",
+    currency: "PLN",
+    useGrouping: true,
+  });
+  let previous = input.defaultValue;
+
+  function update() {
+    const value = input.value;
+    if (value && !/^(?:0|[1-9]\d{0,6})(?:[,.]\d{0,2})?$/.test(value)) {
+      input.value = previous;
+      error.textContent = input.dataset.invalid!;
+      return;
+    }
+    previous = value;
+
+    const [whole, fraction = ""] = value.split(/[,.]/);
+    const brutto = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+    const valid = brutto > 0 && !/[,.]$/.test(value);
+    error.textContent = valid ? "" : input.dataset.incomplete!;
+    input.setCustomValidity(error.textContent);
+
+    const { employee, netto } = calcPayroll({ brutto });
+    for (const [id, amount] of Object.entries({ ...employee, netto })) {
+      document.getElementById(id)!.textContent = valid
+        ? currency.format(amount / 100)
+        : input.dataset.placeholder!;
+    }
+  }
+
+  input.addEventListener("input", update);
+  input.addEventListener("blur", () => {
+    input.value = input.value.replace(".", ",").replace(/,$/, "");
+    update();
+  });
+  update();
+</script>

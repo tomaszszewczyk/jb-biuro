@@ -1,0 +1,46 @@
+---
+import ArrowRight from "./icons/ArrowRight.astro";
+
+const content = {
+  title: "Przydatne narzędzia",
+  description:
+    "Poznaj orientacyjne koszty obsługi księgowej. Cena zależy od liczby dokumentów i\u00A0zakresu świadczonych usług.",
+  wynagrodzenia: {
+    href: "/narzedzia/kalkulator-wynagrodzen",
+    title: "Kalkulator wynagrodzeń 2027",
+    desc: "Oszacuj orientacyjną kalkulację wynagrodzenia netto na umowę o pracę (UoP) z podziałem obciążeń na podatek dochodowy oraz składki: emerytalną, chorobową, rentową i zdrowotną.",
+    cta: "Wypróbuj",
+    img: "kalkulator-wynagrodzen-cover.png",
+  },
+};
+---
+
+<section
+  id="narzedzia"
+  class="px-4 md:px-8 py-8 bg-gray-100 shadow-sm max-w-5xl mx-auto"
+>
+  <h2 class="font-semibold text-2xl md:text-3xl font-serif text-gray-700">
+    {content.title}
+  </h2>
+  <p class="pt-2 pb-6 font-light text-gray-700 md:text-lg max-w-xl">
+    {content.description}
+  </p>
+  <div class="border-l-6 border-sky-700 bg-white shadow-sm rounded-r-xs">
+    <div class="flex flex-row">
+      <div class="flex flex-col items-baseline gap-2 p-6">
+        <p class="font-serif text-3xl text-gray-800">
+          {content.wynagrodzenia.title}
+        </p>
+        <p class="text-sm pb-2 text-gray-600">{content.wynagrodzenia.desc}</p>
+        <a
+          href={content.wynagrodzenia.href}
+          class="shadow-sm shadow-gray-400 font-sans py-3 px-6 bg-sky-700 text-white rounded-xs text-lg inline-flex gap-4 items-center"
+        >
+          {content.wynagrodzenia.cta}
+          <ArrowRight class="text-white" />
+        </a>
+      </div>
+      <img src={content.wynagrodzenia.img} class="sm:w-50 sm:h-50 w-0" />
+    </div>
+  </div>
+</section>
